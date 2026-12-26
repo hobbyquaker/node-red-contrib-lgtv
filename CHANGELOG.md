@@ -5,6 +5,24 @@ Notable changes to node-red-contrib-lgtv. Format follows
 user-visible symptom and the cause, not the commit list (the release notes
 append commits automatically).
 
+## 2.0.5 (2026-12-26)
+
+### Fixed
+
+- On TVs that are paired without the signed manifest (webOS 26), a `request` node asking for the installed
+  apps (`listLaunchPoints`, `listApps`) got `401 insufficient permissions`: the pairing did not ask for that
+  permission. lgtv2 2.1.3 does. On the TV this was tested on an existing pairing kept working and got the
+  permission without a new prompt; if yours still answers 401, pair again
+  ([lgtv2#54](https://github.com/hobbyquaker/lgtv2/pull/54), found, fixed and tested by @jeregon1 —
+  thank you!).
+
+### Security
+
+- `ws`, the library behind the connection to the TV, is 8.23.4 or later: older versions could be made to use
+  up the memory by the other side of the connection
+  ([GHSA-37g9-w4hg-h9qr](https://github.com/advisories/GHSA-37g9-w4hg-h9qr)). The other side is your own TV,
+  so the practical risk is small.
+
 ## 2.0.4 (2026-11-25)
 
 ### Added
