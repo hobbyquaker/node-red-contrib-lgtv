@@ -56,7 +56,7 @@
     }
   },
   "dependencies": {
-    "lgtv2": "^2.1.1"
+    "lgtv2": "^2.1.3"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
